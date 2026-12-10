@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================
-       DESIGN TOKENS & RESET (PURE VANILLA CSS)
+       DESIGN TOKENS & RESET (100% PURE VANILLA CSS)
        ========================================================= */
     :root {
       --ocean: #2F5566;
@@ -20,12 +20,14 @@
       --butter-deep: #C9B14C;
       --cream: #FAF8F3;
       --paper: #FFFFFF;
-      --border: #E5E0D5;
+      --border: #E8E3D5;
       --ink: #1F333D;
       --muted: #607682;
       --danger: #C94A4A;
       --danger-soft: #FCECEC;
       --success: #2F7D5B;
+      --amber: #B97A2E;
+      --amber-soft: #FDF3E3;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 18px;
@@ -61,12 +63,12 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 16px;
       height: 64px;
@@ -80,7 +82,6 @@
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      text-decoration: none;
       flex-shrink: 0;
     }
     .brand-icon {
@@ -101,10 +102,7 @@
       line-height: 1.1;
       letter-spacing: -0.01em;
     }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .brand-sub { font-size: 11px; color: var(--muted); }
 
     .desktop-nav {
       display: flex;
@@ -158,10 +156,7 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--ocean);
-      color: var(--butter);
-    }
+    .btn-primary { background: var(--ocean); color: var(--butter); }
     .btn-primary:hover { background: var(--ocean-dark); }
     .btn-butter {
       background: var(--butter-soft);
@@ -175,15 +170,9 @@
       border-color: var(--border);
     }
     .btn-outline:hover { background: var(--ocean-light); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-    }
+    .btn-ghost { background: transparent; color: var(--muted); }
     .btn-ghost:hover { background: var(--cream); color: var(--ink); }
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #b13a3a; }
     .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 9px; }
     .btn-icon {
@@ -198,7 +187,6 @@
     }
     .btn-icon:hover { background: var(--cream); color: var(--ink); }
 
-    /* Sync Badge Dot */
     .sync-dot {
       width: 8px;
       height: 8px;
@@ -216,9 +204,9 @@
        MAIN CONTAINER & CARDS
        ========================================================= */
     .main-wrap {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 24px 16px 92px;
+      padding: 22px 16px 92px;
     }
     .card {
       background: var(--paper);
@@ -264,13 +252,19 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--ocean); background: #fff; }
     .search-input { padding-left: 36px; }
 
-    .controls-right {
+    .filters-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    .select-compact { width: auto; padding: 7px 10px; font-size: 12.5px; font-weight: 500; }
+    .select-compact {
+      width: auto;
+      max-width: 220px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
 
     .view-switcher {
       display: inline-flex;
@@ -284,7 +278,7 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-size: 12.5px;
       font-weight: 500;
@@ -300,7 +294,7 @@
 
     .status-pills {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 2px;
     }
@@ -308,7 +302,7 @@
       border: 1px solid var(--border);
       background: var(--cream);
       color: var(--muted);
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
@@ -337,7 +331,7 @@
       color: var(--butter);
     }
 
-    /* Badges */
+    /* Badges for 5 Statuses + Taxonomy */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -347,12 +341,16 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .badge-reading { background: var(--butter-soft); color: var(--ocean); border: 1px solid rgba(201,177,76,0.45); }
-    .badge-finished { background: var(--ocean); color: var(--butter); }
-    .badge-wishlist { background: var(--ocean-light); color: var(--ocean); }
+    .badge-to_read { background: var(--ocean-light); color: var(--ocean); }
+    .badge-reading { background: var(--butter-soft); color: var(--ocean); border: 1px solid rgba(201,177,76,0.5); }
+    .badge-read { background: var(--ocean); color: var(--butter); }
+    .badge-on_hold { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(185,122,46,0.3); }
+    .badge-dnf { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(201,74,74,0.28); }
     .badge-cond1 { background: var(--ocean-light); color: var(--ocean); }
     .badge-cond2 { background: var(--butter-soft); color: var(--ocean); border: 1px solid rgba(201,177,76,0.45); }
-    .badge-genre { background: var(--cream); color: var(--muted); border: 1px solid var(--border); }
+    .badge-cat { background: var(--ocean); color: #fff; }
+    .badge-origin { background: var(--butter-soft); color: var(--ocean); border: 1px solid rgba(201,177,76,0.45); }
+    .badge-sub { background: var(--cream); color: var(--muted); border: 1px solid var(--border); }
 
     /* =========================================================
        VIEW 1: SPINE BOOKSHELF (DEFAULT)
@@ -431,7 +429,6 @@
       box-shadow: 0 0 0 2px rgba(31, 59, 71, 0.35);
     }
 
-    /* Spine Floating Tooltip */
     .spine-tooltip {
       position: fixed;
       z-index: 60;
@@ -442,7 +439,7 @@
       border-radius: 12px;
       border: 1px solid rgba(239, 224, 155, 0.35);
       box-shadow: 0 12px 28px rgba(31, 51, 61, 0.28);
-      max-width: 260px;
+      max-width: 270px;
     }
     .tt-title { font-weight: 700; font-size: 13.5px; color: var(--butter); line-height: 1.3; }
     .tt-author { font-size: 12px; opacity: 0.85; margin-top: 2px; }
@@ -461,7 +458,7 @@
        ========================================================= */
     .book-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 18px;
     }
     .book-card {
@@ -558,9 +555,9 @@
       transition: border-color 0.15s ease;
     }
     .list-row:hover { border-color: var(--ocean); }
-    .list-thumb { width: 50px; height: 74px; flex-shrink: 0; }
+    .list-thumb { width: 52px; height: 76px; flex-shrink: 0; }
     .list-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-    .list-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 11.5px; color: var(--muted); }
+    .list-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; color: var(--muted); }
 
     .empty-state {
       background: var(--paper);
@@ -600,10 +597,7 @@
     }
     .cal-nav-btn:hover { background: rgba(255,255,255,0.22); }
     .cal-grid-wrap { overflow: hidden; }
-    .cal-weekdays, .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); }
     .cal-weekdays {
       background: var(--cream);
       border-bottom: 1px solid var(--border);
@@ -616,8 +610,8 @@
     .cal-cell {
       min-height: 96px;
       padding: 6px;
-      border-right: 1px solid rgba(229, 224, 213, 0.65);
-      border-bottom: 1px solid rgba(229, 224, 213, 0.65);
+      border-right: 1px solid rgba(232, 227, 213, 0.7);
+      border-bottom: 1px solid rgba(232, 227, 213, 0.7);
       background: var(--paper);
       display: flex;
       flex-direction: column;
@@ -661,11 +655,7 @@
     /* =========================================================
        TAB 3: STATS & BACKUP
        ========================================================= */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .kpi-card { padding: 18px; }
     .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
     .kpi-value { font-size: 28px; font-weight: 700; color: var(--ocean); margin-top: 6px; line-height: 1.1; }
@@ -700,14 +690,10 @@
       overflow: hidden;
     }
     .chart-fill { width: 100%; background: var(--ocean); border-radius: 7px 7px 0 0; transition: height 0.4s ease; }
-    .chart-fill.zero { background: rgba(229,224,213,0.6); }
+    .chart-fill.zero { background: rgba(232,227,213,0.65); }
     .chart-month { font-size: 11px; color: var(--muted); margin-top: 6px; }
 
-    .stats-two-col {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
+    .stats-two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .split-bar {
       width: 100%;
       height: 18px;
@@ -738,7 +724,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       max-height: 92vh;
       overflow-y: auto;
       box-shadow: var(--shadow-modal);
@@ -748,7 +734,7 @@
       position: sticky;
       top: 0;
       z-index: 5;
-      background: rgba(255,255,255,0.96);
+      background: rgba(255,255,255,0.97);
       padding: 15px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -794,7 +780,8 @@
     }
     .toggle-opt.active { background: var(--ocean); color: var(--butter); }
 
-    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    /* Multi-select & Origin Chips */
+    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip {
       border: 1px solid var(--border);
       background: var(--cream);
@@ -802,8 +789,30 @@
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 11.5px;
+      transition: all 0.14s ease;
     }
     .chip:hover { background: var(--butter-soft); border-color: var(--butter-deep); }
+    .chip.selected {
+      background: var(--ocean);
+      color: var(--butter);
+      border-color: var(--ocean);
+      font-weight: 600;
+    }
+    .tag-group-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tag-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ocean);
+      margin-bottom: 4px;
+    }
 
     .palette-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .palette-swatch {
@@ -825,7 +834,6 @@
     .star-filled { color: var(--butter-deep); fill: var(--butter); }
     .star-empty { color: #D5D0C5; fill: none; }
 
-    /* Switch */
     .switch-row {
       display: flex;
       align-items: center;
@@ -836,13 +844,7 @@
       border-radius: 12px;
       padding: 10px 14px;
     }
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .switch-slider {
       position: absolute;
@@ -866,7 +868,6 @@
     .switch input:checked + .switch-slider { background: var(--ocean); }
     .switch input:checked + .switch-slider::before { transform: translateX(20px); background: var(--butter); }
 
-    /* Detail Metadata & Notes */
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -886,7 +887,19 @@
       padding: 12px 14px;
     }
 
-    /* Toast */
+    details.guide-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    details.guide-box summary {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ocean);
+      cursor: pointer;
+    }
+
     .toast {
       position: fixed;
       right: 20px;
@@ -934,7 +947,6 @@
     }
     .mobile-nav-btn.active { background: var(--butter-soft); color: var(--ocean); font-weight: 700; }
 
-    /* Responsive Breakpoints */
     @media (max-width: 820px) {
       .desktop-nav { display: none; }
       .mobile-nav { display: flex; }
@@ -1006,24 +1018,27 @@
         <div class="controls-top">
           <div class="search-wrap">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="search-input" class="input search-input" placeholder="ค้นหาชื่อเรื่อง, ผู้เขียน, ผู้แปล, ISBN, แนว, เจ้าของ, ที่มา..." />
+            <input type="text" id="search-input" class="input search-input" placeholder="ค้นหาชื่อเรื่อง, ผู้เขียน, ผู้แปล, ISBN, หมวด, แท็ก, เจ้าของ, บันทึก..." />
           </div>
-          <div class="controls-right">
-            <select id="filter-genre" class="select select-compact">
-              <option value="all">แนว: ทั้งหมด</option>
-            </select>
-            <select id="filter-condition" class="select select-compact">
-              <option value="all">สภาพ: ทั้งหมด</option>
-              <option value="มือ 1">มือ 1</option>
-              <option value="มือ 2">มือ 2</option>
-            </select>
-            <div class="view-switcher">
-              <button type="button" class="view-btn active" data-view="spine">สันหนังสือ</button>
-              <button type="button" class="view-btn" data-view="grid">หน้าปก</button>
-              <button type="button" class="view-btn" data-view="list">รายการ</button>
-            </div>
+          <div class="view-switcher">
+            <button type="button" class="view-btn active" data-view="spine">สันหนังสือ</button>
+            <button type="button" class="view-btn" data-view="grid">หน้าปก</button>
+            <button type="button" class="view-btn" data-view="list">รายการ</button>
           </div>
         </div>
+
+        <div class="filters-row">
+          <select id="filter-category" class="select select-compact"></select>
+          <select id="filter-subgenre" class="select select-compact"></select>
+          <select id="filter-origin" class="select select-compact"></select>
+          <select id="filter-condition" class="select select-compact">
+            <option value="all">สภาพ: ทั้งหมด</option>
+            <option value="มือ 1">มือ 1</option>
+            <option value="มือ 2">มือ 2</option>
+          </select>
+          <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm hidden" style="color:var(--danger);">ล้างตัวกรอง</button>
+        </div>
+
         <div class="status-pills" id="status-pills"></div>
       </div>
 
@@ -1065,7 +1080,7 @@
     <section id="tab-stats" class="section-stack hidden">
       <div>
         <h2 style="margin:0;font-size:22px;color:var(--ocean);">สถิติการอ่าน &amp; สำรองข้อมูล</h2>
-        <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">ภาพรวมคลังหนังสือและบันทึกการอ่านใน Marry-brary ของคุณ</p>
+        <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">ภาพรวมคลังหนังสือ หมวดหมู่ และบันทึกการอ่านใน Marry-brary ของคุณ</p>
       </div>
 
       <div class="kpi-grid">
@@ -1078,7 +1093,7 @@
           <div class="kpi-value"><span id="stat-finished-books">0</span><span class="kpi-unit">เล่ม</span></div>
         </div>
         <div class="card kpi-card">
-          <div class="kpi-label">หน้าที่อ่านรวม</div>
+          <div class="kpi-label">หน้าอ่านสะสม</div>
           <div class="kpi-value"><span id="stat-total-pages">0</span><span class="kpi-unit">หน้า</span></div>
         </div>
         <div class="card kpi-card">
@@ -1087,11 +1102,13 @@
         </div>
       </div>
 
+      <div class="card" style="padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;" id="stat-status-badges"></div>
+
       <div class="card" style="padding:20px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
           <div>
             <h3 style="margin:0;font-size:16px;color:var(--ocean);">จำนวนหนังสือที่อ่านจบรายเดือน</h3>
-            <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">นับจากวันที่อ่านจบในแต่ละเดือน</p>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">นับจากวันที่อ่านจบของหนังสือที่มีสถานะ "อ่านจบแล้ว"</p>
           </div>
           <select id="stats-year-select" class="select select-compact"></select>
         </div>
@@ -1100,8 +1117,19 @@
 
       <div class="stats-two-col">
         <div class="card" style="padding:20px;">
-          <h3 style="margin:0 0 14px;font-size:16px;color:var(--ocean);">สัดส่วนตามแนวหนังสือ</h3>
-          <div id="stat-genre-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <h3 style="margin:0 0 14px;font-size:16px;color:var(--ocean);">สัดส่วนตามหมวดหลัก (Main Categories)</h3>
+          <div id="stat-category-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <h3 style="margin:0 0 14px;font-size:16px;color:var(--ocean);">แท็กแนวยอดนิยม (Top Sub-genres)</h3>
+          <div id="stat-subgenre-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="stats-two-col">
+        <div class="card" style="padding:20px;">
+          <h3 style="margin:0 0 14px;font-size:16px;color:var(--ocean);">แหล่งที่มา (Origin)</h3>
+          <div id="stat-origin-list" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
         <div class="card" style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
           <div>
@@ -1165,9 +1193,9 @@
       <form id="book-form" class="modal-body">
         <input type="hidden" id="form-id" />
 
-        <!-- Section 1: ข้อมูลหนังสือ -->
+        <!-- Section 1: ข้อมูลหนังสือ & หมวดหมู่ -->
         <div>
-          <div class="form-section-title">ข้อมูลหนังสือ</div>
+          <div class="form-section-title">ข้อมูลหนังสือ &amp; หมวดหมู่</div>
           <div class="form-grid-2">
             <div class="span-2">
               <label class="field-label" for="form-title">ชื่อหนังสือ *</label>
@@ -1178,22 +1206,33 @@
               <input type="text" id="form-author" class="input" placeholder="ชื่อผู้เขียน" />
             </div>
             <div>
-              <label class="field-label" for="form-genre">แนว</label>
-              <input type="text" id="form-genre" class="input" list="genre-list" placeholder="เช่น นิยาย, วรรณกรรม, สืบสวน..." />
-              <datalist id="genre-list">
-                <option value="นิยาย"></option>
-                <option value="วรรณกรรม"></option>
-                <option value="สืบสวน"></option>
-                <option value="พัฒนาตนเอง"></option>
-                <option value="จิตวิทยา"></option>
-                <option value="ประวัติศาสตร์"></option>
-                <option value="สารคดี"></option>
-                <option value="แฟนตาซี"></option>
-                <option value="การ์ตูน"></option>
-              </datalist>
+              <label class="field-label" for="form-main-category">หมวดหลัก (Main Category)</label>
+              <select id="form-main-category" class="select"></select>
             </div>
           </div>
 
+          <!-- Multi-select Sub-genres -->
+          <div style="margin-top:12px;">
+            <label class="field-label">แนวเรื่อง / แท็กย่อย (เลือกได้มากกว่า 1 ข้อ)</label>
+            <div class="tag-group-box">
+              <div>
+                <div class="tag-group-label">กลุ่มเรื่องแต่ง (Fiction Tags)</div>
+                <div class="chips-row" id="form-fiction-tags"></div>
+              </div>
+              <div style="border-top:1px solid var(--border);padding-top:10px;">
+                <div class="tag-group-label">กลุ่มสารคดีและความรู้ (Non-Fiction Tags)</div>
+                <div class="chips-row" id="form-nonfiction-tags"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Origin Tag -->
+          <div style="margin-top:12px;">
+            <label class="field-label">แหล่งที่มา (Origin Tag — ไม่บังคับ)</label>
+            <div class="chips-row" id="form-origin-tags"></div>
+          </div>
+
+          <!-- Translation -->
           <div style="margin-top:12px;background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:12px;">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ocean);">
               <input type="checkbox" id="form-is-translated" style="width:16px;height:16px;accent-color:var(--ocean);" />
@@ -1306,11 +1345,7 @@
           <div class="form-grid-3">
             <div>
               <label class="field-label" for="form-status">สถานะ</label>
-              <select id="form-status" class="select">
-                <option value="reading">กำลังอ่าน</option>
-                <option value="finished">อ่านจบแล้ว</option>
-                <option value="wishlist">อยากอ่าน</option>
-              </select>
+              <select id="form-status" class="select"></select>
             </div>
             <div>
               <label class="field-label" for="form-total-pages">จำนวนหน้าทั้งหมด *</label>
@@ -1321,10 +1356,14 @@
               <input type="number" id="form-current-page" class="input" min="0" value="0" />
             </div>
             <div>
+              <label class="field-label" for="form-start-date">วันที่เริ่มอ่าน</label>
+              <input type="date" id="form-start-date" class="input" />
+            </div>
+            <div>
               <label class="field-label" for="form-finish-date">วันที่อ่านจบ</label>
               <input type="date" id="form-finish-date" class="input" />
             </div>
-            <div class="span-2">
+            <div>
               <label class="field-label">คะแนนดาว</label>
               <div id="form-rating-stars" class="stars-row" style="padding-top:4px;"></div>
             </div>
@@ -1394,23 +1433,25 @@
           <button type="button" id="btn-sync-disconnect" style="border:none;background:none;color:var(--danger);font-weight:600;font-size:12px;">ยกเลิกการเชื่อมต่อ</button>
         </div>
 
-        <div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">
-          <div style="font-weight:700;font-size:13.5px;color:var(--ocean);">วิธีตั้งค่า Google Sheets (ทำครั้งเดียว ใช้ได้ทุกเครื่อง)</div>
-          <ol style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
-            <li>เปิด <strong style="color:var(--ink);">sheets.new</strong> เพื่อสร้าง Google Sheets ใหม่</li>
-            <li>กดเมนู <strong style="color:var(--ink);">ส่วนขยาย (Extensions) &gt; Apps Script</strong></li>
-            <li>ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดด้านล่างลงไป จากนั้นกดบันทึก (Ctrl+S)</li>
-            <li>กดปุ่ม <strong style="color:var(--ink);">ทำให้ใช้งานได้ (Deploy) &gt; การทำให้ใช้งานได้ใหม่ (New deployment)</strong></li>
-            <li>เลือกประเภท <strong style="color:var(--ink);">เว็บแอป (Web app)</strong> &rarr; ผู้มีสิทธิ์เข้าถึงเลือก <strong style="color:var(--ink);">ทุกคน (Anyone)</strong> &rarr; กด Deploy และอนุญาตสิทธิ์</li>
-            <li>คัดลอก <strong style="color:var(--ink);">Web app URL</strong> ที่ลงท้ายด้วย <code style="color:var(--ocean);">/exec</code> มาวางในช่องด้านบนแล้วกด <strong style="color:var(--ink);">บันทึกการตั้งค่า</strong></li>
-          </ol>
+        <details class="guide-box" open>
+          <summary>วิธีตั้งค่า Google Sheets &amp; โค้ด Apps Script (ทำครั้งเดียว ใช้ได้ทุกเครื่อง)</summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+            <ol style="margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
+              <li>เปิด <strong style="color:var(--ink);">sheets.new</strong> เพื่อสร้าง Google Sheets ใหม่</li>
+              <li>กดเมนู <strong style="color:var(--ink);">ส่วนขยาย (Extensions) &gt; Apps Script</strong></li>
+              <li>ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดด้านล่างลงไป จากนั้นกดบันทึก (Ctrl+S)</li>
+              <li>กดปุ่ม <strong style="color:var(--ink);">ทำให้ใช้งานได้ (Deploy) &gt; การทำให้ใช้งานได้ใหม่ (New deployment)</strong></li>
+              <li>เลือกประเภท <strong style="color:var(--ink);">เว็บแอป (Web app)</strong> &rarr; ผู้มีสิทธิ์เข้าถึงเลือก <strong style="color:var(--ink);">ทุกคน (Anyone)</strong> &rarr; กด Deploy และอนุญาตสิทธิ์</li>
+              <li>คัดลอก <strong style="color:var(--ink);">Web app URL</strong> ที่ลงท้ายด้วย <code style="color:var(--ocean);">/exec</code> มาวางในช่องด้านบนแล้วกด <strong style="color:var(--ink);">บันทึกการตั้งค่า</strong></li>
+            </ol>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
-            <span style="font-size:12px;font-weight:700;color:var(--ocean);">โค้ด Google Apps Script</span>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-copy-script">คัดลอกโค้ด Apps Script</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+              <span style="font-size:12px;font-weight:700;color:var(--ocean);">โค้ด Google Apps Script</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-copy-script">คัดลอกโค้ด Apps Script</button>
+            </div>
+            <textarea id="apps-script-textarea" class="textarea" rows="10" readonly style="font-family:monospace;font-size:11.5px;background:#1F333D;color:#F8F0C6;line-height:1.45;"></textarea>
           </div>
-          <textarea id="apps-script-textarea" class="textarea" rows="10" readonly style="font-family:monospace;font-size:11.5px;background:#1F333D;color:#F8F0C6;line-height:1.45;"></textarea>
-        </div>
+        </details>
       </div>
     </div>
   </div>
@@ -1426,12 +1467,74 @@
       'use strict';
 
       /* -------------------------------------------------------
-         1. CONSTANTS & CURATED PALETTES
+         1. CONSTANTS & STRUCTURED TAXONOMY
          ------------------------------------------------------- */
       var STORAGE_KEY = 'marry_brary_books_v3';
       var SYNC_URL_KEY = 'marry_brary_sync_url';
       var SYNC_AUTO_KEY = 'marry_brary_sync_auto';
       var SYNC_LAST_KEY = 'marry_brary_sync_last';
+
+      var MAIN_CATEGORIES = [
+        'นิยาย / เรื่องแต่ง (Fiction)',
+        'เรื่องสั้น (Short Stories)',
+        'วรรณกรรมเยาวชน (Young Adult)',
+        'ความเรียง / บทความ (Essays)',
+        'บทกวี / ร้อยกรอง (Poetry)',
+        'สารคดี / ความรู้ทั่วไป (Non-Fiction)',
+        'จิตวิทยา / พัฒนาตนเอง (Self-Help & Psychology)',
+        'การ์ตูน / นิยายภาพ (Comics & Graphic Novels)',
+        'บทละคร (Plays & Drama)'
+      ];
+
+      var FICTION_TAGS = [
+        'วรรณกรรมร่วมสมัย (Contemporary)',
+        'วรรณกรรมสะท้อนสังคม / ชีวิต (Literary / Drama)',
+        'สัจนิยมมหัศจรรย์ (Magical Realism)',
+        'โรแมนติก (Romance)',
+        "วาย (Boys' Love / BL)",
+        "ยูริ (Girls' Love / GL)",
+        'แฟนตาซี (Fantasy)',
+        'วิทยาศาสตร์ / ไซไฟ (Sci-Fi)',
+        'ดิสโทเปีย / โลกอนาคต (Dystopian)',
+        'สืบสวนสอบสวน (Mystery / Detective)',
+        'ระทึกขวัญ / จิตวิทยา (Thriller / Psychological)',
+        'สยองขวัญ / ลี้ลับ (Horror / Supernatural)',
+        'อิงประวัติศาสตร์ (Historical Fiction)',
+        'ผจญภัย / แอ็กชัน (Action / Adventure)',
+        'ก้าวข้ามวัย (Coming-of-Age)',
+        'ตลก / เสียดสี (Comedy / Satire)'
+      ];
+
+      var NONFICTION_TAGS = [
+        'ชีวประวัติ / บันทึกความทรงจำ (Biography / Memoir)',
+        'ประวัติศาสตร์ (History)',
+        'สังคมศาสตร์ / การเมือง (Social Science & Politics)',
+        'ปรัชญา / ศาสนา (Philosophy & Religion)',
+        'ธุรกิจ / การเงิน / การลงทุน (Business & Finance)',
+        'วิทยาศาสตร์ / เทคโนโลยี (Science & Tech)',
+        'ท่องเที่ยว / บันทึกการเดินทาง (Travel)',
+        'อาหาร / ไลฟ์สไตล์ (Food & Lifestyle)',
+        'ศิลปะ / การออกแบบ / ภาพยนตร์ (Art, Design & Film)'
+      ];
+
+      var ORIGIN_TAGS = [
+        'วรรณกรรมไทย',
+        'วรรณกรรมแปลญี่ปุ่น',
+        'วรรณกรรมแปลเกาหลี',
+        'วรรณกรรมแปลตะวันตก',
+        'วรรณกรรมแปลจีน'
+      ];
+
+      var STATUS_LIST = [
+        { key: 'to_read', label: 'ยังไม่ได้อ่าน (To Read)', short: 'ยังไม่ได้อ่าน', cls: 'badge-to_read' },
+        { key: 'reading', label: 'กำลังอ่าน (Reading)',     short: 'กำลังอ่าน',     cls: 'badge-reading' },
+        { key: 'read',    label: 'อ่านจบแล้ว (Read)',        short: 'อ่านจบแล้ว',    cls: 'badge-read' },
+        { key: 'on_hold', label: 'ดองไว้ก่อน (On Hold)',     short: 'ดองไว้ก่อน',    cls: 'badge-on_hold' },
+        { key: 'dnf',     label: 'เลิกอ่าน (DNF - Did Not Finish)', short: 'เลิกอ่าน', cls: 'badge-dnf' }
+      ];
+
+      var STATUS_MAP = {};
+      STATUS_LIST.forEach(function (s) { STATUS_MAP[s.key] = s; });
 
       var PALETTES = [
         { id: 0, name: 'Deep Ocean',    bg: '#2F5566', grad: 'linear-gradient(155deg,#3A687C 0%,#2F5566 55%,#1F3B47 100%)', text: '#FAF8F3', band: '#EFE09B' },
@@ -1442,12 +1545,6 @@
         { id: 5, name: 'Dusty Rose',    bg: '#A66B76', grad: 'linear-gradient(155deg,#BC818C 0%,#A66B76 60%,#84515B 100%)', text: '#FAF8F3', band: '#F8F0C6' }
       ];
 
-      var STATUS_META = {
-        reading:  { label: 'กำลังอ่าน',  cls: 'badge-reading' },
-        finished: { label: 'อ่านจบแล้ว', cls: 'badge-finished' },
-        wishlist: { label: 'อยากอ่าน',   cls: 'badge-wishlist' }
-      };
-
       var THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
       var THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
@@ -1456,7 +1553,7 @@
         '  var ss = SpreadsheetApp.getActiveSpreadsheet();',
         '  var sheet = ss.getSheetByName("MarryBraryData") || ss.insertSheet("MarryBraryData");',
         '  if (sheet.getLastRow() === 0) {',
-        '    sheet.appendRow(["id", "title", "author", "genre", "status", "currentPage", "totalPages", "price", "condition", "owner", "source", "json_data"]);',
+        '    sheet.appendRow(["id", "title", "author", "mainCategory", "subGenres", "origin", "status", "currentPage", "totalPages", "price", "condition", "json_data"]);',
         '  }',
         '  return sheet;',
         '}',
@@ -1466,8 +1563,9 @@
         '  var data = sheet.getDataRange().getValues();',
         '  var books = [];',
         '  for (var i = 1; i < data.length; i++) {',
-        '    if (data[i][11]) {',
-        '      try { books.push(JSON.parse(data[i][11])); } catch (err) {}',
+        '    var raw = data[i][11];',
+        '    if (raw) {',
+        '      try { books.push(JSON.parse(raw)); } catch (err) {}',
         '    }',
         '  }',
         '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", books: books }))',
@@ -1476,23 +1574,22 @@
         '',
         'function doPost(e) {',
         '  var payload = JSON.parse(e.postData.contents);',
-        '  if (payload.action === "sync" && Array.isArray(payload.books)) {',
-        '    var sheet = getSheet();',
-        '    sheet.clear();',
-        '    sheet.appendRow(["id", "title", "author", "genre", "status", "currentPage", "totalPages", "price", "condition", "owner", "source", "json_data"]);',
-        '    var rows = payload.books.map(function(b) {',
-        '      return [',
-        '        b.id || "", b.title || "", b.author || "", b.genre || "",',
-        '        b.status || "", b.currentPage || 0, b.totalPages || 0,',
-        '        b.price || 0, b.condition || "", b.owner || "", b.source || "",',
-        '        JSON.stringify(b)',
-        '      ];',
-        '    });',
-        '    if (rows.length > 0) {',
-        '      sheet.getRange(2, 1, rows.length, 12).setValues(rows);',
-        '    }',
+        '  var list = Array.isArray(payload.books) ? payload.books : [];',
+        '  var sheet = getSheet();',
+        '  sheet.clear();',
+        '  sheet.appendRow(["id", "title", "author", "mainCategory", "subGenres", "origin", "status", "currentPage", "totalPages", "price", "condition", "json_data"]);',
+        '  var rows = list.map(function(b) {',
+        '    return [',
+        '      b.id || "", b.title || "", b.author || "", b.mainCategory || b.genre || "",',
+        '      Array.isArray(b.subGenres) ? b.subGenres.join(", ") : "", b.origin || "",',
+        '      b.status || "", b.currentPage || 0, b.totalPages || 0,',
+        '      b.price || 0, b.condition || "", JSON.stringify(b)',
+        '    ];',
+        '  });',
+        '  if (rows.length > 0) {',
+        '    sheet.getRange(2, 1, rows.length, 12).setValues(rows);',
         '  }',
-        '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", count: (payload.books || []).length }))',
+        '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", count: list.length }))',
         '    .setMimeType(ContentService.MimeType.JSON);',
         '}'
       ].join('\n');
@@ -1506,11 +1603,15 @@
         activeTab: 'bookshelf',
         viewMode: 'spine',
         filterStatus: 'all',
-        filterGenre: 'all',
+        filterCategory: 'all',
+        filterSubGenre: 'all',
+        filterOrigin: 'all',
         filterCondition: 'all',
         searchQuery: '',
         calYear: now.getFullYear(),
         calMonth: now.getMonth(),
+        formSubGenres: [],
+        formOrigin: '',
         formCondition: 'มือ 1',
         formCoverMode: 'palette',
         formPaletteId: 0,
@@ -1522,14 +1623,14 @@
       var syncState = {
         url: '',
         autoSync: true,
-        status: 'disconnected', // disconnected | syncing | synced | error
+        status: 'disconnected',
         lastSync: ''
       };
       var autoPushTimer = null;
       var toastTimer = null;
 
       /* -------------------------------------------------------
-         3. HELPERS
+         3. HELPERS & BACKWARD COMPATIBILITY MIGRATION
          ------------------------------------------------------- */
       function $(id) { return document.getElementById(id); }
 
@@ -1549,9 +1650,46 @@
           .replace(/'/g, '&#39;');
       }
 
-      function getPalette(id) {
-        return PALETTES[id] || PALETTES[0];
+      function normalizeBook(b) {
+        var book = Object.assign({}, b);
+        // Migrate legacy status keys
+        if (book.status === 'want' || book.status === 'wishlist') book.status = 'to_read';
+        else if (book.status === 'finished') book.status = 'read';
+        if (!STATUS_MAP[book.status]) book.status = 'to_read';
+
+        // Migrate legacy finishDate -> finishedDate
+        if (!book.finishedDate && book.finishDate) book.finishedDate = book.finishDate;
+        book.finishedDate = book.finishedDate || '';
+        book.startDate = book.startDate || '';
+
+        // Migrate legacy genre string -> mainCategory
+        if (!book.mainCategory && book.genre) {
+          book.mainCategory = book.genre;
+        }
+        book.mainCategory = book.mainCategory || '';
+        book.subGenres = Array.isArray(book.subGenres) ? book.subGenres : [];
+        book.origin = book.origin || '';
+        book.notes = Array.isArray(book.notes) ? book.notes : [];
+        book.condition = book.condition || 'มือ 1';
+        book.totalPages = Math.max(1, Number(book.totalPages) || 250);
+        book.currentPage = Math.max(0, Math.min(book.totalPages, Number(book.currentPage) || 0));
+        book.rating = Number(book.rating) || 0;
+        book.price = Number(book.price) || 0;
+        book.paletteId = typeof book.paletteId === 'number' ? book.paletteId : 0;
+        book.coverType = book.coverType || 'palette';
+        book.coverData = book.coverData || '';
+        return book;
       }
+
+      function normalizeList(arr) {
+        return Array.isArray(arr) ? arr.map(normalizeBook) : [];
+      }
+
+      function getStatusMeta(key) {
+        return STATUS_MAP[key] || STATUS_MAP.to_read;
+      }
+
+      function getPalette(id) { return PALETTES[id] || PALETTES[0]; }
 
       function getProgressPct(book) {
         var total = Number(book.totalPages) || 0;
@@ -1583,9 +1721,7 @@
         $('toast-msg').textContent = msg;
         $('toast').classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          $('toast').classList.add('hidden');
-        }, 2800);
+        toastTimer = setTimeout(function () { $('toast').classList.add('hidden'); }, 2800);
       }
 
       function starSVG(filled, size) {
@@ -1595,9 +1731,7 @@
 
       function renderStarsHTML(rating, size) {
         var html = '<span class="stars-row">';
-        for (var i = 1; i <= 5; i++) {
-          html += starSVG(i <= (rating || 0), size || 13);
-        }
+        for (var i = 1; i <= 5; i++) html += starSVG(i <= (rating || 0), size || 13);
         html += '</span>';
         return html;
       }
@@ -1624,53 +1758,71 @@
          4. SAMPLE DATA & STORAGE
          ------------------------------------------------------- */
       function sampleBooks() {
-        return [
+        return normalizeList([
           {
             id: 'bk_1', title: 'ร้านชำของคุณนามิยะ', author: 'ฮิงาชิโนะ เคโงะ',
+            mainCategory: 'นิยาย / เรื่องแต่ง (Fiction)',
+            subGenres: ['วรรณกรรมร่วมสมัย (Contemporary)', 'สัจนิยมมหัศจรรย์ (Magical Realism)'],
+            origin: 'วรรณกรรมแปลญี่ปุ่น',
             isTranslated: true, translator: 'กนกวรรณ เกตุชัยมาศ', translatedFrom: 'ญี่ปุ่น',
-            genre: 'วรรณกรรม', isbn: '978-616-18-0412-5', price: 295,
-            condition: 'มือ 1', owner: 'ของฉัน', source: 'งานสัปดาห์หนังสือ',
-            totalPages: 416, currentPage: 416, status: 'finished',
-            finishDate: relDate(-3), rating: 5, coverType: 'palette', paletteId: 0, coverData: '',
+            isbn: '978-616-18-0412-5', price: 295, condition: 'มือ 1', owner: 'ของฉัน', source: 'งานสัปดาห์หนังสือ',
+            totalPages: 416, currentPage: 416, status: 'read',
+            startDate: relDate(-12), finishedDate: relDate(-3), rating: 5, coverType: 'palette', paletteId: 0,
             notes: [{ id: 'n1', text: 'แผนที่ของเธอยังเป็นกระดาษเปล่า เพราะฉะนั้นเธอจึงวาดเส้นทางแบบไหนก็ได้ตามใจปรารถนา', page: 398, date: relDate(-3) }]
           },
           {
             id: 'bk_2', title: 'Atomic Habits เพราะชีวิตดีได้กว่าที่เป็น', author: 'James Clear',
+            mainCategory: 'จิตวิทยา / พัฒนาตนเอง (Self-Help & Psychology)',
+            subGenres: ['ธุรกิจ / การเงิน / การลงทุน (Business & Finance)', 'อาหาร / ไลฟ์สไตล์ (Food & Lifestyle)'],
+            origin: 'วรรณกรรมแปลตะวันตก',
             isTranslated: true, translator: 'ประพาฬรัตน์ ยงมานิตชัย', translatedFrom: 'อังกฤษ',
-            genre: 'พัฒนาตนเอง', isbn: '978-616-18-3599-0', price: 285,
-            condition: 'มือ 1', owner: 'ของฉัน', source: 'ซื้อออนไลน์',
-            totalPages: 320, currentPage: 320, status: 'finished',
-            finishDate: relDate(-11), rating: 5, coverType: 'palette', paletteId: 1, coverData: '',
+            isbn: '978-616-18-3599-0', price: 285, condition: 'มือ 1', owner: 'ของฉัน', source: 'ซื้อออนไลน์',
+            totalPages: 320, currentPage: 320, status: 'read',
+            startDate: relDate(-20), finishedDate: relDate(-11), rating: 5, coverType: 'palette', paletteId: 1,
             notes: [{ id: 'n2', text: 'คุณไม่ได้ยกระดับขึ้นไปตามเป้าหมาย แต่คุณจะตกลงมาอยู่ในระดับของระบบที่คุณสร้างไว้', page: 27, date: relDate(-11) }]
           },
           {
             id: 'bk_3', title: 'จิตวิทยาว่าด้วยเงิน', author: 'Morgan Housel',
+            mainCategory: 'สารคดี / ความรู้ทั่วไป (Non-Fiction)',
+            subGenres: ['ธุรกิจ / การเงิน / การลงทุน (Business & Finance)', 'สังคมศาสตร์ / การเมือง (Social Science & Politics)'],
+            origin: 'วรรณกรรมแปลตะวันตก',
             isTranslated: true, translator: 'ธนิน รัศมีธรรมชาติ', translatedFrom: 'อังกฤษ',
-            genre: 'จิตวิทยา', isbn: '978-616-515-922-7', price: 290,
-            condition: 'มือ 2', owner: 'ของฉัน', source: 'ร้านมือ 2',
+            isbn: '978-616-515-922-7', price: 290, condition: 'มือ 2', owner: 'ของฉัน', source: 'ร้านมือ 2',
             totalPages: 256, currentPage: 168, status: 'reading',
-            finishDate: '', rating: 5, coverType: 'palette', paletteId: 3, coverData: '',
+            startDate: relDate(-5), finishedDate: '', rating: 5, coverType: 'palette', paletteId: 3,
             notes: [{ id: 'n3', text: 'ความมั่งคั่งที่แท้จริงคือสิ่งที่คุณมองไม่เห็น คือเงินที่ยังไม่ได้ถูกใช้ไป', page: 112, date: relDate(-2) }]
           },
           {
-            id: 'bk_4', title: 'ก่อนกาแฟจะเย็นฉืด', author: 'คาวางุจิ โทชิคาซุ',
-            isTranslated: true, translator: 'ฉัตรขวัญ อดิศัย', translatedFrom: 'ญี่ปุ่น',
-            genre: 'วรรณกรรม', isbn: '978-616-18-3081-0', price: 245,
-            condition: 'มือ 1', owner: 'ของฉัน', source: 'ร้านหนังสือ',
-            totalPages: 224, currentPage: 224, status: 'finished',
-            finishDate: relDate(-22), rating: 4, coverType: 'palette', paletteId: 2, coverData: '',
-            notes: []
+            id: 'bk_4', title: 'ความสุขของกะทิ', author: 'งามพรรณ เวชชาชีวะ',
+            mainCategory: 'วรรณกรรมเยาวชน (Young Adult)',
+            subGenres: ['วรรณกรรมสะท้อนสังคม / ชีวิต (Literary / Drama)', 'ก้าวข้ามวัย (Coming-of-Age)'],
+            origin: 'วรรณกรรมไทย',
+            isTranslated: false, translator: '', translatedFrom: '',
+            isbn: '978-974-957-532-1', price: 165, condition: 'มือ 2', owner: 'ของฉัน', source: 'ร้านมือ 2',
+            totalPages: 160, currentPage: 0, status: 'to_read',
+            startDate: '', finishedDate: '', rating: 0, coverType: 'palette', paletteId: 5, notes: []
           },
           {
-            id: 'bk_5', title: 'ความสุขของกะทิ', author: 'งามพรรณ เวชชาชีวะ',
-            isTranslated: false, translator: '', translatedFrom: '',
-            genre: 'นิยาย', isbn: '978-974-957-532-1', price: 165,
-            condition: 'มือ 2', owner: 'ของฉัน', source: 'ร้านมือ 2',
-            totalPages: 160, currentPage: 0, status: 'wishlist',
-            finishDate: '', rating: 0, coverType: 'palette', paletteId: 5, coverData: '',
-            notes: []
+            id: 'bk_5', title: 'คิมจียอง เกิดปี 82', author: 'โชนัมจู',
+            mainCategory: 'นิยาย / เรื่องแต่ง (Fiction)',
+            subGenres: ['วรรณกรรมสะท้อนสังคม / ชีวิต (Literary / Drama)', 'วรรณกรรมร่วมสมัย (Contemporary)'],
+            origin: 'วรรณกรรมแปลเกาหลี',
+            isTranslated: true, translator: 'ตรองสิริ ทองคำใส', translatedFrom: 'เกาหลี',
+            isbn: '978-616-825-503-2', price: 235, condition: 'มือ 1', owner: 'ของฉัน', source: 'ร้านหนังสือ',
+            totalPages: 184, currentPage: 72, status: 'on_hold',
+            startDate: relDate(-30), finishedDate: '', rating: 4, coverType: 'palette', paletteId: 2, notes: []
+          },
+          {
+            id: 'bk_6', title: 'ดาวซัลโวแห่งความทรงจำ', author: 'หลิวฉือซิน',
+            mainCategory: 'เรื่องสั้น (Short Stories)',
+            subGenres: ['วิทยาศาสตร์ / ไซไฟ (Sci-Fi)', 'ดิสโทเปีย / โลกอนาคต (Dystopian)'],
+            origin: 'วรรณกรรมแปลจีน',
+            isTranslated: true, translator: 'รำพรรณ รักศรีอักษร', translatedFrom: 'จีน',
+            isbn: '978-616-18-4902-7', price: 325, condition: 'มือ 1', owner: 'ของฉัน', source: 'ซื้อออนไลน์',
+            totalPages: 340, currentPage: 340, status: 'read',
+            startDate: relDate(-28), finishedDate: relDate(-19), rating: 4, coverType: 'palette', paletteId: 4, notes: []
           }
-        ];
+        ]);
       }
 
       function loadBooks() {
@@ -1679,7 +1831,7 @@
           if (raw) {
             var parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) {
-              state.books = parsed;
+              state.books = normalizeList(parsed);
               return;
             }
           }
@@ -1696,14 +1848,53 @@
         }
         if (!skipCloud && syncState.url && syncState.autoSync) {
           clearTimeout(autoPushTimer);
-          autoPushTimer = setTimeout(function () {
-            pushToSheets(true);
-          }, 700);
+          autoPushTimer = setTimeout(function () { pushToSheets(true); }, 700);
         }
       }
 
       /* -------------------------------------------------------
-         5. TAB & VIEW SWITCHING
+         5. POPULATE STATIC DROPDOWNS & TAXONOMY CHIPS
+         ------------------------------------------------------- */
+      function initStaticControls() {
+        // Main Category dropdown (form)
+        var catOpts = '<option value="">— เลือกหมวดหลัก —</option>' +
+          MAIN_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+        $('form-main-category').innerHTML = catOpts;
+
+        // Status dropdown (form)
+        $('form-status').innerHTML = STATUS_LIST.map(function (s) {
+          return '<option value="' + s.key + '">' + esc(s.label) + '</option>';
+        }).join('');
+
+        // Filter dropdowns
+        $('filter-category').innerHTML = '<option value="all">หมวดหลัก: ทั้งหมด</option>' +
+          MAIN_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+
+        $('filter-subgenre').innerHTML = '<option value="all">แนวเรื่อง / แท็กย่อย: ทั้งหมด</option>' +
+          '<optgroup label="กลุ่มเรื่องแต่ง (Fiction Tags)">' +
+            FICTION_TAGS.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('') +
+          '</optgroup>' +
+          '<optgroup label="กลุ่มสารคดีและความรู้ (Non-Fiction Tags)">' +
+            NONFICTION_TAGS.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('') +
+          '</optgroup>';
+
+        $('filter-origin').innerHTML = '<option value="all">แหล่งที่มา: ทั้งหมด</option>' +
+          ORIGIN_TAGS.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('');
+
+        // Form multi-select tags
+        $('form-fiction-tags').innerHTML = FICTION_TAGS.map(function (t) {
+          return '<button type="button" class="chip" data-subtag="' + esc(t) + '">' + esc(t) + '</button>';
+        }).join('');
+        $('form-nonfiction-tags').innerHTML = NONFICTION_TAGS.map(function (t) {
+          return '<button type="button" class="chip" data-subtag="' + esc(t) + '">' + esc(t) + '</button>';
+        }).join('');
+        $('form-origin-tags').innerHTML = ORIGIN_TAGS.map(function (o) {
+          return '<button type="button" class="chip" data-origintag="' + esc(o) + '">' + esc(o) + '</button>';
+        }).join('');
+      }
+
+      /* -------------------------------------------------------
+         6. TAB & VIEW SWITCHING
          ------------------------------------------------------- */
       function switchTab(tab) {
         state.activeTab = tab;
@@ -1731,62 +1922,53 @@
       }
 
       /* -------------------------------------------------------
-         6. RENDER BOOKSHELF (SPINE / GRID / LIST)
+         7. RENDER BOOKSHELF (SPINE / GRID / LIST)
          ------------------------------------------------------- */
+      function hasActiveFilters() {
+        return state.filterStatus !== 'all' ||
+          state.filterCategory !== 'all' ||
+          state.filterSubGenre !== 'all' ||
+          state.filterOrigin !== 'all' ||
+          state.filterCondition !== 'all' ||
+          state.searchQuery !== '';
+      }
+
       function getFilteredBooks() {
         var q = state.searchQuery;
         return state.books.filter(function (b) {
           if (state.filterStatus !== 'all' && b.status !== state.filterStatus) return false;
-          if (state.filterGenre !== 'all' && (b.genre || '') !== state.filterGenre) return false;
+          if (state.filterCategory !== 'all' && (b.mainCategory || '') !== state.filterCategory) return false;
+          if (state.filterSubGenre !== 'all' && (!Array.isArray(b.subGenres) || b.subGenres.indexOf(state.filterSubGenre) === -1)) return false;
+          if (state.filterOrigin !== 'all' && (b.origin || '') !== state.filterOrigin) return false;
           if (state.filterCondition !== 'all' && (b.condition || 'มือ 1') !== state.filterCondition) return false;
           if (q) {
-            var hay = [b.title, b.author, b.translator, b.translatedFrom, b.isbn, b.genre, b.owner, b.source].join(' ').toLowerCase();
+            var notesText = (b.notes || []).map(function (n) { return n.text || ''; }).join(' ');
+            var hay = [
+              b.title, b.author, b.translator, b.translatedFrom, b.isbn,
+              b.mainCategory, (b.subGenres || []).join(' '), b.origin,
+              b.owner, b.source, notesText
+            ].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
         });
       }
 
-      function renderGenreOptions() {
-        var sel = $('filter-genre');
-        var map = {};
-        state.books.forEach(function (b) {
-          var g = (b.genre || '').trim();
-          if (g) map[g] = true;
-        });
-        var genres = Object.keys(map).sort();
-        var html = '<option value="all">แนว: ทั้งหมด</option>';
-        genres.forEach(function (g) {
-          html += '<option value="' + esc(g) + '"' + (state.filterGenre === g ? ' selected' : '') + '>' + esc(g) + '</option>';
-        });
-        sel.innerHTML = html;
-      }
-
       function renderStatusPills() {
-        var counts = {
-          all: state.books.length,
-          reading: state.books.filter(function (b) { return b.status === 'reading'; }).length,
-          finished: state.books.filter(function (b) { return b.status === 'finished'; }).length,
-          wishlist: state.books.filter(function (b) { return b.status === 'wishlist'; }).length
-        };
-        var items = [
-          { k: 'all', label: 'ทั้งหมด' },
-          { k: 'reading', label: 'กำลังอ่าน' },
-          { k: 'finished', label: 'อ่านจบแล้ว' },
-          { k: 'wishlist', label: 'อยากอ่าน' }
-        ];
-        $('status-pills').innerHTML = items.map(function (it) {
-          var active = state.filterStatus === it.k ? ' active' : '';
-          return '<button type="button" class="pill' + active + '" data-status="' + it.k + '">' +
-            '<span>' + it.label + '</span>' +
-            '<span class="pill-count">' + counts[it.k] + '</span>' +
-          '</button>';
-        }).join('');
+        var html = '<button type="button" class="pill' + (state.filterStatus === 'all' ? ' active' : '') + '" data-status="all">' +
+          '<span>ทั้งหมด</span><span class="pill-count">' + state.books.length + '</span></button>';
+
+        STATUS_LIST.forEach(function (s) {
+          var count = state.books.filter(function (b) { return b.status === s.key; }).length;
+          html += '<button type="button" class="pill' + (state.filterStatus === s.key ? ' active' : '') + '" data-status="' + s.key + '">' +
+            '<span>' + esc(s.short) + '</span><span class="pill-count">' + count + '</span></button>';
+        });
+        $('status-pills').innerHTML = html;
       }
 
       function renderBookshelf() {
-        renderGenreOptions();
         renderStatusPills();
+        $('btn-clear-filters').classList.toggle('hidden', !hasActiveFilters());
         var container = $('bookshelf-container');
         var books = getFilteredBooks();
 
@@ -1798,13 +1980,9 @@
           return;
         }
 
-        if (state.viewMode === 'spine') {
-          renderSpineView(container, books);
-        } else if (state.viewMode === 'grid') {
-          renderGridView(container, books);
-        } else {
-          renderListView(container, books);
-        }
+        if (state.viewMode === 'spine') renderSpineView(container, books);
+        else if (state.viewMode === 'grid') renderGridView(container, books);
+        else renderListView(container, books);
       }
 
       function renderSpineView(container, books) {
@@ -1833,11 +2011,11 @@
             var p = getPalette(b.paletteId);
             var w = getSpineWidth(b.totalPages);
             var h = getSpineHeight(b);
-            var topIndicator = b.status === 'reading'
+            var topInd = b.status === 'reading'
               ? '<span class="spine-dot-reading" title="กำลังอ่าน"></span>'
-              : (b.status === 'finished' ? '<span style="font-size:10px;line-height:1;">&#10003;</span>' : '');
+              : (b.status === 'read' ? '<span style="font-size:10px;line-height:1;">&#10003;</span>' : '');
             html += '<div class="book-spine" data-book-id="' + esc(b.id) + '" style="width:' + w + 'px;height:' + h + 'px;background:' + p.grad + ';color:' + p.text + ';">' +
-              '<div class="spine-top"><div class="spine-band" style="background:' + p.band + ';"></div>' + topIndicator + '</div>' +
+              '<div class="spine-top"><div class="spine-band" style="background:' + p.band + ';"></div>' + topInd + '</div>' +
               '<div class="spine-title">' + esc(b.title) + '</div>' +
               '<div class="spine-bottom"><div class="spine-band" style="background:' + p.band + ';"></div><div class="spine-band" style="background:' + p.band + ';height:1px;opacity:0.6;"></div></div>' +
             '</div>';
@@ -1852,25 +2030,26 @@
         var html = '<div class="book-grid">';
         books.forEach(function (b) {
           var pct = getProgressPct(b);
-          var meta = STATUS_META[b.status] || STATUS_META.reading;
+          var meta = getStatusMeta(b.status);
           var condCls = (b.condition || 'มือ 1') === 'มือ 1' ? 'badge-cond1' : 'badge-cond2';
+          var shortCat = b.mainCategory ? b.mainCategory.split(' (')[0] : '';
           html += '<div class="book-card" data-book-id="' + esc(b.id) + '">' +
             '<div class="cover-box cover-aspect">' +
               renderCoverHTML(b, false) +
-              '<span class="badge ' + meta.cls + ' cover-status-float">' + meta.label + '</span>' +
+              '<span class="badge ' + meta.cls + ' cover-status-float">' + esc(meta.short) + '</span>' +
             '</div>' +
             '<div class="book-title">' + esc(b.title) + '</div>' +
             '<div class="book-author">' + esc(b.author || 'ไม่ระบุผู้เขียน') + '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">' +
+              (shortCat ? '<span class="badge badge-sub">' + esc(shortCat) + '</span>' : '') +
               '<span class="badge ' + condCls + '">' + esc(b.condition || 'มือ 1') + '</span>' +
-              (b.genre ? '<span class="badge badge-genre">' + esc(b.genre) + '</span>' : '') +
             '</div>' +
             '<div style="margin-top:auto;padding-top:10px;">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">' +
                 renderStarsHTML(b.rating, 12) +
                 '<span style="font-size:11.5px;font-weight:700;color:var(--ocean);">' + pct + '%</span>' +
               '</div>' +
-              '<div class="progress-track"><div class="progress-fill' + (b.status === 'finished' ? ' done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+              '<div class="progress-track"><div class="progress-fill' + (b.status === 'read' ? ' done' : '') + '" style="width:' + pct + '%;"></div></div>' +
             '</div>' +
           '</div>';
         });
@@ -1882,30 +2061,34 @@
         var html = '<div class="book-list">';
         books.forEach(function (b) {
           var pct = getProgressPct(b);
-          var meta = STATUS_META[b.status] || STATUS_META.reading;
+          var meta = getStatusMeta(b.status);
           var condCls = (b.condition || 'มือ 1') === 'มือ 1' ? 'badge-cond1' : 'badge-cond2';
+          var subTagsHtml = (b.subGenres || []).slice(0, 3).map(function (t) {
+            return '<span class="badge badge-sub">' + esc(t.split(' (')[0]) + '</span>';
+          }).join('');
           html += '<div class="list-row" data-book-id="' + esc(b.id) + '">' +
             '<div class="cover-box list-thumb">' + renderCoverHTML(b, true) + '</div>' +
             '<div class="list-body">' +
               '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
                 '<span style="font-weight:700;font-size:14.5px;color:var(--ink);">' + esc(b.title) + '</span>' +
-                '<span class="badge ' + meta.cls + '">' + meta.label + '</span>' +
+                '<span class="badge ' + meta.cls + '">' + esc(meta.short) + '</span>' +
                 '<span class="badge ' + condCls + '">' + esc(b.condition || 'มือ 1') + '</span>' +
+                (b.origin ? '<span class="badge badge-origin">' + esc(b.origin) + '</span>' : '') +
               '</div>' +
               '<div class="list-meta">' +
                 '<span>ผู้เขียน: <strong style="color:var(--ink);">' + esc(b.author || '—') + '</strong></span>' +
-                (b.genre ? '<span>แนว: <strong style="color:var(--ocean);">' + esc(b.genre) + '</strong></span>' : '') +
+                (b.mainCategory ? '<span>หมวด: <strong style="color:var(--ocean);">' + esc(b.mainCategory.split(' (')[0]) + '</strong></span>' : '') +
                 (b.price ? '<span>ราคาปก: ' + formatPrice(b.price) + '</span>' : '') +
-                (b.source ? '<span>ที่มา: ' + esc(b.source) + '</span>' : '') +
               '</div>' +
-              '<div style="display:flex;align-items:center;gap:10px;max-width:280px;">' +
-                '<div class="progress-track" style="flex:1;"><div class="progress-fill' + (b.status === 'finished' ? ' done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+              (subTagsHtml ? '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + subTagsHtml + '</div>' : '') +
+              '<div style="display:flex;align-items:center;gap:10px;max-width:280px;margin-top:2px;">' +
+                '<div class="progress-track" style="flex:1;"><div class="progress-fill' + (b.status === 'read' ? ' done' : '') + '" style="width:' + pct + '%;"></div></div>' +
                 '<span style="font-size:11.5px;font-weight:700;color:var(--ocean);">' + (b.currentPage || 0) + '/' + (b.totalPages || 0) + ' (' + pct + '%)</span>' +
               '</div>' +
             '</div>' +
             '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">' +
               renderStarsHTML(b.rating, 13) +
-              (b.finishDate ? '<span style="font-size:11px;color:var(--muted);">จบ ' + esc(b.finishDate) + '</span>' : '') +
+              (b.finishedDate ? '<span style="font-size:11px;color:var(--muted);">จบ ' + esc(b.finishedDate) + '</span>' : '') +
             '</div>' +
           '</div>';
         });
@@ -1914,8 +2097,19 @@
       }
 
       /* -------------------------------------------------------
-         7. ADD / EDIT BOOK MODAL
+         8. ADD / EDIT BOOK MODAL
          ------------------------------------------------------- */
+      function syncFormTagChips() {
+        document.querySelectorAll('[data-subtag]').forEach(function (btn) {
+          var tag = btn.getAttribute('data-subtag');
+          btn.classList.toggle('selected', state.formSubGenres.indexOf(tag) !== -1);
+        });
+        document.querySelectorAll('[data-origintag]').forEach(function (btn) {
+          var ori = btn.getAttribute('data-origintag');
+          btn.classList.toggle('selected', state.formOrigin === ori);
+        });
+      }
+
       function openBookForm(bookId) {
         $('book-form').reset();
         if (bookId) {
@@ -1925,7 +2119,9 @@
           $('form-id').value = b.id;
           $('form-title').value = b.title || '';
           $('form-author').value = b.author || '';
-          $('form-genre').value = b.genre || '';
+          $('form-main-category').value = b.mainCategory || '';
+          state.formSubGenres = Array.isArray(b.subGenres) ? b.subGenres.slice() : [];
+          state.formOrigin = b.origin || '';
           $('form-is-translated').checked = Boolean(b.isTranslated || b.translator || b.translatedFrom);
           $('form-translator').value = b.translator || '';
           $('form-translated-from').value = b.translatedFrom || '';
@@ -1933,10 +2129,11 @@
           $('form-price').value = b.price || '';
           $('form-owner').value = b.owner || '';
           $('form-source').value = b.source || '';
-          $('form-status').value = b.status || 'reading';
+          $('form-status').value = b.status || 'to_read';
           $('form-total-pages').value = b.totalPages || 250;
           $('form-current-page').value = b.currentPage || 0;
-          $('form-finish-date').value = b.finishDate || '';
+          $('form-start-date').value = b.startDate || '';
+          $('form-finish-date').value = b.finishedDate || '';
           state.formCondition = b.condition || 'มือ 1';
           state.formCoverMode = b.coverType || 'palette';
           state.formPaletteId = typeof b.paletteId === 'number' ? b.paletteId : 0;
@@ -1947,7 +2144,10 @@
           $('form-modal-title').textContent = 'เพิ่มหนังสือใหม่';
           $('form-id').value = '';
           $('form-owner').value = 'ของฉัน';
+          $('form-status').value = 'to_read';
           $('form-is-translated').checked = false;
+          state.formSubGenres = [];
+          state.formOrigin = '';
           state.formCondition = 'มือ 1';
           state.formCoverMode = 'palette';
           state.formPaletteId = Math.floor(Math.random() * PALETTES.length);
@@ -1957,6 +2157,7 @@
 
         $('upload-status-text').textContent = state.formUploadedData ? 'มีรูปปกอัปโหลดแล้ว ✓' : 'เลือกรูปปกจากเครื่อง (ย่อขนาดอัตโนมัติ)';
         $('translation-fields').classList.toggle('hidden', !$('form-is-translated').checked);
+        syncFormTagChips();
         setFormCondition(state.formCondition);
         setFormCoverMode(state.formCoverMode);
         renderPalettePicker();
@@ -1965,9 +2166,7 @@
         $('modal-book-form').classList.remove('hidden');
       }
 
-      function closeBookForm() {
-        $('modal-book-form').classList.add('hidden');
-      }
+      function closeBookForm() { $('modal-book-form').classList.add('hidden'); }
 
       function setFormCondition(cond) {
         state.formCondition = cond;
@@ -2036,11 +2235,12 @@
         var totalPages = Math.max(1, parseInt($('form-total-pages').value, 10) || 1);
         var currentPage = Math.max(0, Math.min(totalPages, parseInt($('form-current-page').value, 10) || 0));
         var status = $('form-status').value;
-        var finishDate = $('form-finish-date').value;
+        var startDate = $('form-start-date').value;
+        var finishedDate = $('form-finish-date').value;
 
-        if (status === 'finished') {
+        if (status === 'read') {
           currentPage = totalPages;
-          if (!finishDate) finishDate = new Date().toISOString().split('T')[0];
+          if (!finishedDate) finishedDate = new Date().toISOString().split('T')[0];
         }
 
         var coverData = state.formCoverMode === 'upload'
@@ -2050,7 +2250,9 @@
         var payload = {
           title: title,
           author: $('form-author').value.trim(),
-          genre: $('form-genre').value.trim(),
+          mainCategory: $('form-main-category').value,
+          subGenres: state.formSubGenres.slice(),
+          origin: state.formOrigin,
           isTranslated: isTrans,
           translator: isTrans ? $('form-translator').value.trim() : '',
           translatedFrom: isTrans ? $('form-translated-from').value.trim() : '',
@@ -2062,7 +2264,8 @@
           totalPages: totalPages,
           currentPage: currentPage,
           status: status,
-          finishDate: finishDate,
+          startDate: startDate,
+          finishedDate: finishedDate,
           rating: state.formRating,
           coverType: state.formCoverMode,
           paletteId: state.formPaletteId,
@@ -2071,9 +2274,7 @@
 
         if (id) {
           var idx = state.books.findIndex(function (b) { return b.id === id; });
-          if (idx !== -1) {
-            state.books[idx] = Object.assign({}, state.books[idx], payload);
-          }
+          if (idx !== -1) state.books[idx] = Object.assign({}, state.books[idx], payload);
           showToast('อัปเดตข้อมูลหนังสือเรียบร้อย');
         } else {
           state.books.unshift(Object.assign({ id: 'bk_' + Date.now(), notes: [] }, payload));
@@ -2086,7 +2287,7 @@
       }
 
       /* -------------------------------------------------------
-         8. BOOK DETAIL MODAL
+         9. BOOK DETAIL MODAL
          ------------------------------------------------------- */
       function openBookDetail(bookId) {
         var b = state.books.find(function (x) { return x.id === bookId; });
@@ -2094,7 +2295,7 @@
         $('spine-tooltip').classList.add('hidden');
 
         var pct = getProgressPct(b);
-        var meta = STATUS_META[b.status] || STATUS_META.reading;
+        var meta = getStatusMeta(b.status);
         var condCls = (b.condition || 'มือ 1') === 'มือ 1' ? 'badge-cond1' : 'badge-cond2';
         var notes = b.notes || [];
 
@@ -2103,13 +2304,17 @@
           starsHtml += '<button type="button" class="star-btn" data-detail-star="' + s + '" data-bid="' + esc(b.id) + '">' + starSVG(s <= (b.rating || 0), 20) + '</button>';
         }
 
+        var subTagsHtml = (b.subGenres || []).map(function (t) {
+          return '<span class="badge badge-sub">' + esc(t) + '</span>';
+        }).join('');
+
         var notesHtml = notes.length === 0
           ? '<div style="text-align:center;font-size:12.5px;color:var(--muted);padding:18px;background:var(--cream);border-radius:12px;border:1px dashed var(--border);">ยังไม่มีบันทึกหรือคำคมจากหนังสือเล่มนี้</div>'
           : notes.map(function (n) {
               return '<div class="note-card">' +
                 '<div style="font-size:13.5px;color:var(--ink);white-space:pre-line;">“' + esc(n.text) + '”</div>' +
                 '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--muted);">' +
-                  '<div>' + (n.page ? '<span class="badge badge-genre" style="background:#fff;color:var(--ocean);margin-right:6px;">หน้า ' + n.page + '</span>' : '') + esc(n.date || '') + '</div>' +
+                  '<div>' + (n.page ? '<span class="badge badge-sub" style="background:#fff;color:var(--ocean);margin-right:6px;">หน้า ' + n.page + '</span>' : '') + esc(n.date || '') + '</div>' +
                   '<button type="button" class="btn-icon" data-del-note="' + esc(n.id) + '" data-bid="' + esc(b.id) + '" title="ลบบันทึก" style="color:var(--danger);font-size:13px;">ลบ</button>' +
                 '</div>' +
               '</div>';
@@ -2117,8 +2322,8 @@
 
         $('book-detail-box').innerHTML =
           '<div class="modal-header">' +
-            '<div style="display:flex;align-items:center;gap:6px;">' +
-              '<span class="badge ' + meta.cls + '">' + meta.label + '</span>' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<span class="badge ' + meta.cls + '">' + esc(meta.label) + '</span>' +
               '<span class="badge ' + condCls + '">' + esc(b.condition || 'มือ 1') + '</span>' +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:6px;">' +
@@ -2136,18 +2341,25 @@
                 (b.isTranslated && (b.translator || b.translatedFrom)
                   ? '<div style="font-size:12.5px;color:var(--muted);">แปลโดย <strong style="color:var(--ocean);">' + esc(b.translator || '—') + '</strong>' + (b.translatedFrom ? ' (จากภาษา' + esc(b.translatedFrom) + ')' : '') + '</div>'
                   : '') +
+                '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;">' +
+                  (b.mainCategory ? '<span class="badge badge-cat">' + esc(b.mainCategory) + '</span>' : '') +
+                  (b.origin ? '<span class="badge badge-origin">' + esc(b.origin) + '</span>' : '') +
+                '</div>' +
+                (subTagsHtml ? '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">' + subTagsHtml + '</div>' : '') +
                 '<div class="stars-row" style="margin-top:4px;">' + starsHtml + '</div>' +
-                (b.finishDate ? '<div style="font-size:12px;color:var(--muted);margin-top:4px;">อ่านจบเมื่อ: <strong style="color:var(--ocean);">' + esc(b.finishDate) + '</strong></div>' : '') +
+                '<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:2px;">' +
+                  (b.startDate ? '<span>เริ่มอ่าน: <strong style="color:var(--ink);">' + esc(b.startDate) + '</strong></span>' : '') +
+                  (b.finishedDate ? '<span>อ่านจบ: <strong style="color:var(--ocean);">' + esc(b.finishedDate) + '</strong></span>' : '') +
+                '</div>' +
               '</div>' +
             '</div>' +
 
             '<div class="meta-grid">' +
-              '<div><span class="meta-item-label">แนว</span><span class="meta-item-val">' + esc(b.genre || '—') + '</span></div>' +
               '<div><span class="meta-item-label">ISBN</span><span class="meta-item-val">' + esc(b.isbn || '—') + '</span></div>' +
               '<div><span class="meta-item-label">ราคาปก</span><span class="meta-item-val" style="color:var(--ocean);">' + formatPrice(b.price) + '</span></div>' +
               '<div><span class="meta-item-label">สภาพ</span><span class="meta-item-val">' + esc(b.condition || 'มือ 1') + '</span></div>' +
               '<div><span class="meta-item-label">เจ้าของ</span><span class="meta-item-val">' + esc(b.owner || '—') + '</span></div>' +
-              '<div><span class="meta-item-label">ได้มายังไง</span><span class="meta-item-val">' + esc(b.source || '—') + '</span></div>' +
+              '<div class="span-2"><span class="meta-item-label">ได้มายังไง</span><span class="meta-item-val">' + esc(b.source || '—') + '</span></div>' +
             '</div>' +
 
             '<div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;">' +
@@ -2156,7 +2368,7 @@
                 '<div style="display:flex;align-items:center;gap:8px;">' +
                   '<input type="number" id="detail-page-input" class="input" min="0" max="' + b.totalPages + '" value="' + (b.currentPage || 0) + '" data-bid="' + esc(b.id) + '" style="width:76px;padding:4px 8px;background:#fff;text-align:center;" />' +
                   '<span id="detail-pct-label" style="font-size:13px;font-weight:700;color:var(--ocean);">/ ' + b.totalPages + ' หน้า (' + pct + '%)</span>' +
-                  (b.status !== 'finished' ? '<button type="button" class="btn btn-primary btn-sm" data-mark-done="' + esc(b.id) + '">อ่านจบแล้ว ✓</button>' : '') +
+                  (b.status !== 'read' ? '<button type="button" class="btn btn-primary btn-sm" data-mark-done="' + esc(b.id) + '">อ่านจบแล้ว ✓</button>' : '') +
                 '</div>' +
               '</div>' +
               '<input type="range" id="detail-page-slider" min="0" max="' + b.totalPages + '" value="' + (b.currentPage || 0) + '" data-bid="' + esc(b.id) + '" style="width:100%;accent-color:var(--ocean);" />' +
@@ -2178,25 +2390,23 @@
         $('modal-book-detail').classList.remove('hidden');
       }
 
-      function closeBookDetail() {
-        $('modal-book-detail').classList.add('hidden');
-      }
+      function closeBookDetail() { $('modal-book-detail').classList.add('hidden'); }
 
       function updateBookProgress(bookId, newPage) {
         var b = state.books.find(function (x) { return x.id === bookId; });
         if (!b) return;
         var p = Math.max(0, Math.min(b.totalPages, parseInt(newPage, 10) || 0));
         b.currentPage = p;
-        if (p >= b.totalPages && b.status !== 'finished') {
-          b.status = 'finished';
-          if (!b.finishDate) b.finishDate = new Date().toISOString().split('T')[0];
+        if (p >= b.totalPages && b.status !== 'read') {
+          b.status = 'read';
+          if (!b.finishedDate) b.finishedDate = new Date().toISOString().split('T')[0];
           saveBooks();
           openBookDetail(bookId);
           refreshActiveTab();
           showToast('ยินดีด้วย! บันทึกว่าอ่านจบแล้วเรียบร้อย');
           return;
         }
-        if (p > 0 && p < b.totalPages && b.status === 'wishlist') {
+        if (p > 0 && p < b.totalPages && b.status === 'to_read') {
           b.status = 'reading';
         }
         var pct = getProgressPct(b);
@@ -2211,7 +2421,7 @@
       }
 
       /* -------------------------------------------------------
-         9. CALENDAR TAB
+         10. CALENDAR TAB
          ------------------------------------------------------- */
       function renderCalendar() {
         var y = state.calYear;
@@ -2225,12 +2435,12 @@
         var byDate = {};
         var monthCount = 0;
         state.books.forEach(function (b) {
-          if (b.status === 'finished' && b.finishDate) {
-            var parts = b.finishDate.split('-');
+          if (b.status === 'read' && b.finishedDate) {
+            var parts = b.finishedDate.split('-');
             if (parseInt(parts[0], 10) === y && parseInt(parts[1], 10) === m + 1) {
               monthCount++;
-              if (!byDate[b.finishDate]) byDate[b.finishDate] = [];
-              byDate[b.finishDate].push(b);
+              if (!byDate[b.finishedDate]) byDate[b.finishedDate] = [];
+              byDate[b.finishedDate].push(b);
             }
           }
         });
@@ -2238,9 +2448,7 @@
         $('cal-month-summary').textContent = 'อ่านจบ ' + monthCount + ' เล่มในเดือนนี้';
 
         var html = '';
-        for (var i = 0; i < firstDay; i++) {
-          html += '<div class="cal-cell empty"></div>';
-        }
+        for (var i = 0; i < firstDay; i++) html += '<div class="cal-cell empty"></div>';
         for (var d = 1; d <= daysInMonth; d++) {
           var ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
           var dayBooks = byDate[ds] || [];
@@ -2260,7 +2468,7 @@
       }
 
       function showCalendarDay(dateStr) {
-        var list = state.books.filter(function (b) { return b.status === 'finished' && b.finishDate === dateStr; });
+        var list = state.books.filter(function (b) { return b.status === 'read' && b.finishedDate === dateStr; });
         if (list.length === 0) {
           $('cal-day-detail').classList.add('hidden');
           return;
@@ -2281,11 +2489,32 @@
       }
 
       /* -------------------------------------------------------
-         10. STATS & BACKUP TAB
+         11. STATS & BACKUP TAB
          ------------------------------------------------------- */
+      function renderHorizontalBars(containerId, mapObj, totalBase, maxItems) {
+        var entries = Object.keys(mapObj).map(function (k) { return [k, mapObj[k]]; })
+          .sort(function (a, b) { return b[1] - a[1]; });
+        if (maxItems) entries = entries.slice(0, maxItems);
+        if (entries.length === 0) {
+          $(containerId).innerHTML = '<div style="font-size:13px;color:var(--muted);">ยังไม่มีข้อมูล</div>';
+          return;
+        }
+        var denom = totalBase || entries[0][1] || 1;
+        $(containerId).innerHTML = entries.map(function (it) {
+          var pct = Math.min(100, Math.round((it[1] / denom) * 100));
+          return '<div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;gap:8px;">' +
+              '<span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(it[0]) + '</span>' +
+              '<span style="color:var(--ocean);font-weight:700;flex-shrink:0;">' + it[1] + ' เล่ม (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill done" style="width:' + pct + '%;"></div></div>' +
+          '</div>';
+        }).join('');
+      }
+
       function renderStats() {
         var totalBooks = state.books.length;
-        var finishedBooks = state.books.filter(function (b) { return b.status === 'finished'; }).length;
+        var finishedBooks = state.books.filter(function (b) { return b.status === 'read'; }).length;
         var totalPages = state.books.reduce(function (s, b) { return s + (Number(b.currentPage) || 0); }, 0);
         var totalValue = state.books.reduce(function (s, b) { return s + (Number(b.price) || 0); }, 0);
 
@@ -2294,12 +2523,20 @@
         $('stat-total-pages').textContent = totalPages.toLocaleString('th-TH');
         $('stat-total-value').textContent = totalValue.toLocaleString('th-TH');
 
+        // Status breakdown badges
+        $('stat-status-badges').innerHTML = '<span style="font-size:12.5px;font-weight:700;color:var(--ocean);margin-right:4px;">สรุปตามสถานะ:</span>' +
+          STATUS_LIST.map(function (s) {
+            var cnt = state.books.filter(function (b) { return b.status === s.key; }).length;
+            return '<span class="badge ' + s.cls + '" style="padding:4px 10px;font-size:12px;">' + esc(s.short) + ': ' + cnt + ' เล่ม</span>';
+          }).join('');
+
+        // Monthly chart
         var yrSel = $('stats-year-select');
         var curYr = new Date().getFullYear();
         var yrMap = {};
         yrMap[curYr] = true;
         state.books.forEach(function (b) {
-          if (b.finishDate) yrMap[parseInt(b.finishDate.split('-')[0], 10)] = true;
+          if (b.finishedDate) yrMap[parseInt(b.finishedDate.split('-')[0], 10)] = true;
         });
         var years = Object.keys(yrMap).map(Number).sort(function (a, b) { return b - a; });
         var selYr = parseInt(yrSel.value, 10) || curYr;
@@ -2309,8 +2546,8 @@
 
         var monthly = [0,0,0,0,0,0,0,0,0,0,0,0];
         state.books.forEach(function (b) {
-          if (b.status === 'finished' && b.finishDate) {
-            var p = b.finishDate.split('-');
+          if (b.status === 'read' && b.finishedDate) {
+            var p = b.finishedDate.split('-');
             var by = parseInt(p[0], 10);
             var bm = parseInt(p[1], 10);
             if (by === selYr && bm >= 1 && bm <= 12) monthly[bm - 1]++;
@@ -2326,25 +2563,32 @@
           '</div>';
         }).join('');
 
-        var gMap = {};
+        // Main Categories
+        var catMap = {};
         state.books.forEach(function (b) {
-          var g = (b.genre || '').trim() || 'ไม่ระบุแนว';
-          gMap[g] = (gMap[g] || 0) + 1;
+          var c = (b.mainCategory || '').trim() || 'ไม่ระบุหมวดหลัก';
+          catMap[c] = (catMap[c] || 0) + 1;
         });
-        var gEntries = Object.keys(gMap).map(function (k) { return [k, gMap[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
-        $('stat-genre-list').innerHTML = gEntries.length === 0
-          ? '<div style="font-size:13px;color:var(--muted);">ยังไม่มีข้อมูล</div>'
-          : gEntries.map(function (item) {
-              var pct = totalBooks ? Math.round((item[1] / totalBooks) * 100) : 0;
-              return '<div>' +
-                '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;">' +
-                  '<span style="font-weight:600;">' + esc(item[0]) + '</span>' +
-                  '<span style="color:var(--ocean);font-weight:700;">' + item[1] + ' เล่ม (' + pct + '%)</span>' +
-                '</div>' +
-                '<div class="progress-track"><div class="progress-fill done" style="width:' + pct + '%;"></div></div>' +
-              '</div>';
-            }).join('');
+        renderHorizontalBars('stat-category-list', catMap, totalBooks, 0);
 
+        // Top Sub-genres
+        var subMap = {};
+        state.books.forEach(function (b) {
+          (b.subGenres || []).forEach(function (t) {
+            subMap[t] = (subMap[t] || 0) + 1;
+          });
+        });
+        renderHorizontalBars('stat-subgenre-list', subMap, totalBooks, 8);
+
+        // Origin
+        var oriMap = {};
+        state.books.forEach(function (b) {
+          var o = (b.origin || '').trim() || 'ไม่ระบุแหล่งที่มา';
+          oriMap[o] = (oriMap[o] || 0) + 1;
+        });
+        renderHorizontalBars('stat-origin-list', oriMap, totalBooks, 0);
+
+        // Condition Split
         var c1 = state.books.filter(function (b) { return (b.condition || 'มือ 1') === 'มือ 1'; }).length;
         var c2 = state.books.filter(function (b) { return b.condition === 'มือ 2'; }).length;
         var p1 = totalBooks ? Math.round((c1 / totalBooks) * 100) : 0;
@@ -2367,7 +2611,7 @@
       }
 
       /* -------------------------------------------------------
-         11. GOOGLE SHEETS SYNC
+         12. GOOGLE SHEETS SYNC
          ------------------------------------------------------- */
       function loadSyncConfig() {
         syncState.url = localStorage.getItem(SYNC_URL_KEY) || '';
@@ -2422,9 +2666,7 @@
         $('modal-sync').classList.remove('hidden');
       }
 
-      function closeSyncModal() {
-        $('modal-sync').classList.add('hidden');
-      }
+      function closeSyncModal() { $('modal-sync').classList.add('hidden'); }
 
       function pullFromSheets(silent) {
         if (!syncState.url) return;
@@ -2434,13 +2676,13 @@
           .then(function (r) { return r.json(); })
           .then(function (data) {
             if (!data || data.status !== 'ok' || !Array.isArray(data.books)) throw new Error('Bad data');
-            state.books = data.books;
+            state.books = normalizeList(data.books);
             saveBooks(true);
             markSyncTime();
             syncState.status = 'synced';
             updateSyncUI();
             refreshActiveTab();
-            if (!silent) showToast('ดึงข้อมูลจาก Sheets สำเร็จ (' + data.books.length + ' เล่ม)');
+            if (!silent) showToast('ดึงข้อมูลจาก Sheets สำเร็จ (' + state.books.length + ' เล่ม)');
           })
           .catch(function () {
             syncState.status = 'error';
@@ -2493,13 +2735,13 @@
             if (data.books.length === 0 && state.books.length > 0) {
               pushToSheets(false);
             } else {
-              state.books = data.books;
+              state.books = normalizeList(data.books);
               saveBooks(true);
               markSyncTime();
               syncState.status = 'synced';
               updateSyncUI();
               refreshActiveTab();
-              showToast('เชื่อมต่อสำเร็จ! ดึงหนังสือ ' + data.books.length + ' เล่มจาก Sheets แล้ว');
+              showToast('เชื่อมต่อสำเร็จ! ดึงหนังสือ ' + state.books.length + ' เล่มจาก Sheets แล้ว');
             }
           })
           .catch(function () {
@@ -2510,7 +2752,7 @@
       }
 
       /* -------------------------------------------------------
-         12. EVENT LISTENERS (DELEGATED & DIRECT)
+         13. EVENT LISTENERS
          ------------------------------------------------------- */
       function bindEvents() {
         $('brand-home').addEventListener('click', function () { switchTab('bookshelf'); });
@@ -2518,18 +2760,12 @@
         $('btn-open-sync').addEventListener('click', openSyncModal);
         $('btn-stats-sync').addEventListener('click', openSyncModal);
 
-        // Tab buttons
         document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            switchTab(btn.getAttribute('data-tab'));
-          });
+          btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
         });
 
-        // View switcher
         document.querySelectorAll('.view-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            setViewMode(btn.getAttribute('data-view'));
-          });
+          btn.addEventListener('click', function () { setViewMode(btn.getAttribute('data-view')); });
         });
 
         // Search & Filters
@@ -2537,12 +2773,22 @@
           state.searchQuery = e.target.value.trim().toLowerCase();
           renderBookshelf();
         });
-        $('filter-genre').addEventListener('change', function (e) {
-          state.filterGenre = e.target.value;
-          renderBookshelf();
-        });
-        $('filter-condition').addEventListener('change', function (e) {
-          state.filterCondition = e.target.value;
+        $('filter-category').addEventListener('change', function (e) { state.filterCategory = e.target.value; renderBookshelf(); });
+        $('filter-subgenre').addEventListener('change', function (e) { state.filterSubGenre = e.target.value; renderBookshelf(); });
+        $('filter-origin').addEventListener('change', function (e) { state.filterOrigin = e.target.value; renderBookshelf(); });
+        $('filter-condition').addEventListener('change', function (e) { state.filterCondition = e.target.value; renderBookshelf(); });
+        $('btn-clear-filters').addEventListener('click', function () {
+          state.filterStatus = 'all';
+          state.filterCategory = 'all';
+          state.filterSubGenre = 'all';
+          state.filterOrigin = 'all';
+          state.filterCondition = 'all';
+          state.searchQuery = '';
+          $('search-input').value = '';
+          $('filter-category').value = 'all';
+          $('filter-subgenre').value = 'all';
+          $('filter-origin').value = 'all';
+          $('filter-condition').value = 'all';
           renderBookshelf();
         });
         $('status-pills').addEventListener('click', function (e) {
@@ -2565,23 +2811,23 @@
           if (!b) return;
           $('tt-title').textContent = b.title;
           $('tt-author').textContent = b.author || 'ไม่ระบุผู้เขียน';
-          $('tt-status').textContent = (STATUS_META[b.status] || STATUS_META.reading).label;
+          $('tt-status').textContent = getStatusMeta(b.status).short;
           $('tt-progress').textContent = getProgressPct(b) + '% (' + (b.currentPage || 0) + '/' + (b.totalPages || 0) + ' หน้า)';
           $('spine-tooltip').classList.remove('hidden');
         });
         shelfContainer.addEventListener('mousemove', function (e) {
           var tt = $('spine-tooltip');
           if (tt.classList.contains('hidden')) return;
-          tt.style.left = Math.min(window.innerWidth - 275, e.clientX + 14) + 'px';
+          tt.style.left = Math.min(window.innerWidth - 280, e.clientX + 14) + 'px';
           tt.style.top = Math.max(12, e.clientY - 96) + 'px';
         });
         shelfContainer.addEventListener('mouseout', function (e) {
-          if (e.target.closest('.book-spine') && !e.relatedTarget?.closest?.('.book-spine')) {
+          if (e.target.closest('.book-spine') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.book-spine'))) {
             $('spine-tooltip').classList.add('hidden');
           }
         });
 
-        // Calendar controls
+        // Calendar
         $('cal-prev').addEventListener('click', function () {
           state.calMonth--;
           if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
@@ -2605,9 +2851,7 @@
           var cell = e.target.closest('[data-cal-date]');
           if (cell) showCalendarDay(cell.getAttribute('data-cal-date'));
         });
-        $('cal-day-close').addEventListener('click', function () {
-          $('cal-day-detail').classList.add('hidden');
-        });
+        $('cal-day-close').addEventListener('click', function () { $('cal-day-detail').classList.add('hidden'); });
         $('cal-day-books').addEventListener('click', function (e) {
           var row = e.target.closest('[data-book-id]');
           if (row) openBookDetail(row.getAttribute('data-book-id'));
@@ -2633,10 +2877,10 @@
             try {
               var arr = JSON.parse(evt.target.result);
               if (!Array.isArray(arr)) throw new Error('Invalid');
-              state.books = arr;
+              state.books = normalizeList(arr);
               saveBooks();
               refreshActiveTab();
-              showToast('นำเข้าข้อมูลสำเร็จ (' + arr.length + ' เล่ม)');
+              showToast('นำเข้าข้อมูลสำเร็จ (' + state.books.length + ' เล่ม)');
             } catch (err) {
               showToast('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ JSON จาก Marry-brary');
             }
@@ -2645,7 +2889,7 @@
           e.target.value = '';
         });
 
-        // Book Form Modal events
+        // Form Modal events
         $('btn-close-form').addEventListener('click', closeBookForm);
         $('btn-cancel-form').addEventListener('click', closeBookForm);
         $('book-form').addEventListener('submit', handleSaveBook);
@@ -2657,13 +2901,32 @@
           $('translation-fields').classList.toggle('hidden', !$('form-is-translated').checked);
         });
         $('form-status').addEventListener('change', function () {
-          if ($('form-status').value === 'finished') {
+          if ($('form-status').value === 'read') {
             $('form-current-page').value = parseInt($('form-total-pages').value, 10) || 250;
-            if (!$('form-finish-date').value) {
-              $('form-finish-date').value = new Date().toISOString().split('T')[0];
-            }
+            if (!$('form-finish-date').value) $('form-finish-date').value = new Date().toISOString().split('T')[0];
           }
         });
+
+        // Multi-select sub-genres & single-select origin chips
+        ['form-fiction-tags', 'form-nonfiction-tags'].forEach(function (cid) {
+          $(cid).addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-subtag]');
+            if (!btn) return;
+            var tag = btn.getAttribute('data-subtag');
+            var idx = state.formSubGenres.indexOf(tag);
+            if (idx === -1) state.formSubGenres.push(tag);
+            else state.formSubGenres.splice(idx, 1);
+            syncFormTagChips();
+          });
+        });
+        $('form-origin-tags').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-origintag]');
+          if (!btn) return;
+          var ori = btn.getAttribute('data-origintag');
+          state.formOrigin = state.formOrigin === ori ? '' : ori;
+          syncFormTagChips();
+        });
+
         document.querySelectorAll('[data-cond]').forEach(function (btn) {
           btn.addEventListener('click', function () { setFormCondition(btn.getAttribute('data-cond')); });
         });
@@ -2835,14 +3098,12 @@
           }
         });
 
-        // Close modals when clicking backdrop
         ['modal-book-form', 'modal-book-detail', 'modal-sync', 'modal-confirm'].forEach(function (id) {
           $(id).addEventListener('click', function (e) {
             if (e.target.id === id) $(id).classList.add('hidden');
           });
         });
 
-        // Responsive spine shelf recalculation
         var resizeTimer;
         window.addEventListener('resize', function () {
           if (state.activeTab === 'bookshelf' && state.viewMode === 'spine') {
@@ -2853,9 +3114,10 @@
       }
 
       /* -------------------------------------------------------
-         13. BOOTSTRAP
+         14. BOOTSTRAP
          ------------------------------------------------------- */
       document.addEventListener('DOMContentLoaded', function () {
+        initStaticControls();
         loadBooks();
         loadSyncConfig();
         bindEvents();
